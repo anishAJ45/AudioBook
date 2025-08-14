@@ -716,3 +716,217 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 })();
+
+// Add cursor trail effect
+function createCursorTrail() {
+    const trail = document.createElement('div');
+    trail.className = 'cursor-trail';
+    document.body.appendChild(trail);
+    
+    let mouseX = 0, mouseY = 0;
+    let trailX = 0, trailY = 0;
+    
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
+    
+    function animateTrail() {
+        trailX += (mouseX - trailX) * 0.1;
+        trailY += (mouseY - trailY) * 0.1;
+        
+        trail.style.left = trailX - 3 + 'px';
+        trail.style.top = trailY - 3 + 'px';
+        
+        requestAnimationFrame(animateTrail);
+    }
+    
+    animateTrail();
+}
+
+// Add enhanced button effects
+function enhanceButtons() {
+    const buttons = document.querySelectorAll('.btn, button, .tone');
+    
+    buttons.forEach(button => {
+        // Add ripple effect
+        button.addEventListener('click', function(e) {
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+            
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+        
+        // Add magnetic effect
+        button.addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            
+            this.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
+        });
+        
+        button.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+        });
+    });
+}
+
+// Add floating particles effect
+function createFloatingParticles() {
+    const particleCount = 20;
+    
+    for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'floating-particle';
+        particle.style.cssText = `
+            position: fixed;
+            width: ${Math.random() * 4 + 2}px;
+            height: ${Math.random() * 4 + 2}px;
+            background: ${['#ff1493', '#8a2be2', '#00ffff', '#ffd700'][Math.floor(Math.random() * 4)]};
+            border-radius: 50%;
+            left: ${Math.random() * 100}vw;
+            top: ${Math.random() * 100}vh;
+            opacity: ${Math.random() * 0.5 + 0.3};
+            pointer-events: none;
+            z-index: 1;
+            animation: floatParticle ${Math.random() * 10 + 10}s linear infinite;
+        `;
+        
+        document.body.appendChild(particle);
+    }
+}
+
+// Add CSS for floating particles
+const particleStyle = document.createElement('style');
+particleStyle.textContent = `
+    @keyframes floatParticle {
+        0% {
+            transform: translateY(0vh) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 1;
+        }
+        90% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+    
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(0);
+        animation: rippleEffect 0.6s linear;
+        pointer-events: none;
+    }
+    
+    @keyframes rippleEffect {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(particleStyle);
+
+// Add enhanced panel animations
+function enhancePanels() {
+    const panels = document.querySelectorAll('.panel, .card');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'floatIn 0.8s ease-out forwards';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    panels.forEach(panel => {
+        observer.observe(panel);
+    });
+}
+
+// Add typing effect to title
+function addTypingEffect() {
+    const title = document.querySelector('.title');
+    if (title) {
+        const text = title.textContent;
+        title.textContent = '';
+        title.style.borderRight = '3px solid #ff1493';
+        
+        let i = 0;
+        const typeWriter = () => {
+            if (i < text.length) {
+                title.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            } else {
+                title.style.borderRight = 'none';
+            }
+        };
+        
+        setTimeout(typeWriter, 1000);
+    }
+}
+
+// Add enhanced hover effects
+function addEnhancedHoverEffects() {
+    // Add glow effect to interactive elements
+    const interactiveElements = document.querySelectorAll('.btn, .tone, .drop-zone, .panel');
+    
+    interactiveElements.forEach(element => {
+        element.addEventListener('mouseenter', function() {
+            this.style.filter = 'brightness(1.1) contrast(1.05)';
+        });
+        
+        element.addEventListener('mouseleave', function() {
+            this.style.filter = '';
+        });
+    });
+}
+
+// Add loading state to generate button
+function addLoadingState() {
+    const generateBtn = document.getElementById('generateBtn');
+    if (generateBtn) {
+        generateBtn.addEventListener('click', function() {
+            this.classList.add('loading');
+            this.innerHTML = '<span class="btn-icon" aria-hidden="true">⏳</span><span>Generating...</span>';
+            
+            // Remove loading state after 3 seconds (simulate generation)
+            setTimeout(() => {
+                this.classList.remove('loading');
+                this.innerHTML = '<span class="btn-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" /></svg></span><span>Generate Audiobook</span>';
+            }, 3000);
+        });
+    }
+}
+
+// Initialize all enhancements when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    createCursorTrail();
+    enhanceButtons();
+    createFloatingParticles();
+    enhancePanels();
+    addTypingEffect();
+    addEnhancedHoverEffects();
+    addLoadingState();
+});
